@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N01_GHSA-8xmc-886f-g496",
+  "bug_id": "N01",
+  "advisory_id": "GHSA-8xmc-886f-g496",
+  "severity": "CRITICAL",
+  "cvss": "9.1",
+  "cwe": "CWE-295",
+  "first_fixed_tag": "v2.15.2",
+  "upstream_fix_commit": "74a69e666fca59d97bdeb06d84a61183694458b4",
+  "target_files": [
+    "server/ocsp.go"
+  ],
+  "patch": "patches/N01_mqtt_ocsp_scope.diff",
+  "patch_sha256": "6b65c99c692ac75d493f4015c30a0b054122eca411bdf5975d1716e9e6a06374",
+  "witness_token": "WITNESS_N01_MQTT_OCSP_SCOPE",
+  "go_witness_test": "TestCodeCert_N01",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N01/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N01.n01_disproof_buggy_violates_spec",
+  "summary": "MQTT OCSP peer setup projected top-level sopts.tlsConfigOpts instead of sopts.MQTT.tlsConfigOpts"
+}

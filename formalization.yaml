@@ -1,0 +1,86 @@
+schema_version: "0.4"
+name: "NatsCodeCert"
+title: "NatsCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of nats-io/nats-server v2.15.4"
+description: >-
+  Machine-checked Pure-Init Lean 4.37.0 formalization of 12 verified 2026 security advisories
+  (N01-N12: 3 CRITICAL, 9 HIGH) in nats-io/nats-server v2.15.4 across OCSP/TLS listener isolation,
+  auth callout & scoped JWT enforcement, leafnode permission isolation, and non-pooled cluster routing,
+  bound to live Go execution across 144 Lean golden vectors and 12/12 isolated TempDir CVE-reintroduction proofs.
+authors:
+  - name: "Jordan D. Endres"
+    orcid: "0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+license: "MIT"
+repository: "https://github.com/inSeas0n/nats-codecert"
+prover:
+  name: "lean4"
+  version: "4.37.0"
+  toolchain: "leanprover/lean4:v4.37.0"
+  lake_dir: "lean"
+  mathlib: false
+  zero_sorry: true
+  axioms_max:
+    - "propext"
+sources:
+  - type: "software"
+    title: "nats-io/nats-server v2.15.4"
+    url: "https://github.com/nats-io/nats-server/releases/tag/v2.15.4"
+    commit: "0045630c9d65e23d6173642b071d4c5d78d0de87"
+  - type: "arxiv"
+    id: "2611.21749"
+    title: "Palomar: Independent Multi-Kernel Verification for Lean 4 Formalizations"
+related_formalizations:
+  - name: "constellation-core"
+    url: "https://github.com/inSeas0n/constellation-core"
+    doi: "10.5281/zenodo.25448873"
+    relationship: "builds-on"
+status:
+  complete: true
+  sorry_count: 0
+  lean_pos_files: 52
+  lean_neg_files: 12
+  total_vectors: 144
+  main_results:
+    - name: "NatsCodeCert.Proofs.MasterSoundness.nats_server_v2_15_4_master_soundness"
+      file: "lean/NatsCodeCert/Proofs/MasterSoundness.lean"
+      description: "Unified 4-pillar, 12-advisory soundness certificate for nats-server v2.15.4."
+    - name: "NatsCodeCert.Proofs.OcspListenerProofs.n01_ocsp_mqtt_scope_sound"
+      file: "lean/NatsCodeCert/Proofs/OcspListenerProofs.lean"
+      description: "N01 (GHSA-8xmc-886f-g496): MQTT OCSP peer setup projects MQTT.tlsConfigOpts."
+    - name: "NatsCodeCert.Proofs.OcspListenerProofs.n02_cert_mapped_empty_pwd_rejected"
+      file: "lean/NatsCodeCert/Proofs/OcspListenerProofs.lean"
+      description: "N02 (GHSA-q57r-qh7g-9wgm): Cert-mapped empty-password user rejected on non-mapping listeners."
+    - name: "NatsCodeCert.Proofs.OcspListenerProofs.n03_ocsp_serial_binding_sound"
+      file: "lean/NatsCodeCert/Proofs/OcspListenerProofs.lean"
+      description: "N03 (GHSA-65q4-982r-rm5c): OCSP Good status binds response serial to evaluated leaf certificate."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n04_ping_first_callout_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N04 (GHSA-g9p6-654w-mr9v): Pre-CONNECT PING-first no_auth_user runs full auth callout pipeline."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n05_auth_users_identity_bound_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N05 (GHSA-vqv6-8g5v-c9c4): Auth-callout auth_users exemption binds strictly to authenticated identity."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n06_scoped_proxy_required_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N06 (GHSA-2wxw-wgx7-4ffx): Scoped signing key ProxyRequired enforces trustedProxy post-merge."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n07_callout_conn_types_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N07 (GHSA-724w-jvcm-4c58): Callout credential enforces post-template AllowedConnectionTypes."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n08_callout_src_cidr_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N08 (GHSA-p29q-ccgc-hcg7): Callout user JWT Src CIDR list rejects out-of-range client IPs."
+    - name: "NatsCodeCert.Proofs.AuthCalloutProofs.n09_auth_callout_deny_reachable_sound"
+      file: "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean"
+      description: "N09 (GHSA-7mrx-vpq7-fhmp): Non-service auth-callout account users stay denied across all permission refreshes."
+    - name: "NatsCodeCert.Proofs.LeafnodeIsolationProofs.n10_hub_leaf_clone_isolation_sound"
+      file: "lean/NatsCodeCert/Proofs/LeafnodeIsolationProofs.lean"
+      description: "N10 (GHSA-p849-62j6-rhc5): Hub leafnode setPermissions deep-clones prevent shared user permission aliasing."
+    - name: "NatsCodeCert.Proofs.LeafnodeIsolationProofs.n11_leaf_js_ack_no_exemption_sound"
+      file: "lean/NatsCodeCert/Proofs/LeafnodeIsolationProofs.lean"
+      description: "N11 (GHSA-fwrx-9r9q-h7p4): Inbound leafnode leafMsgAllowed requires explicit publish permission for $JS.ACK."
+    - name: "NatsCodeCert.Proofs.RoutePoolProofs.n12_route_pool_safe_sound"
+      file: "lean/NatsCodeCert/Proofs/RoutePoolProofs.lean"
+      description: "N12 (GHSA-4fpp-8grw-j976): Non-pooled cluster addRoute rejects RoutePoolIdx != 0 and stays slice-bounds safe."
+comparator:
+  manifest: "comparator.json"
+  domain_manifest: "comparator/nats.json"
+  comparator_hash: "8917c75cc5545388fde0606646c677a1d77e5dc90a5d79989968217400f6f942"

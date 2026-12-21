@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "upstream_target": "nats-io/nats-server@v2.15.4",
+  "passed": true,
+  "verdict": "PASS_DUAL_LAYER_PARITY_AND_REINTRO",
+  "live_repo_unchanged": true,
+  "layer1a_blackbox": {
+    "passed": true,
+    "checked_vectors": 19,
+    "pearson_r": 1.0
+  },
+  "layer1b_whitebox_parity": {
+    "passed": true,
+    "checked_vectors": 144,
+    "mismatches": 0,
+    "pearson_r": 1.0,
+    "u_curve_divergence": false
+  },
+  "layer2_cve_reintro": {
+    "total_cases": 12,
+    "passed_cases": 12,
+    "surrogate_anchor_pearson_r": 1.0,
+    "cases": [
+      {
+        "case_id": "N01_GHSA-8xmc-886f-g496",
+        "patch": "patches/N01_mqtt_ocsp_scope.diff",
+        "patch_sha256": "6b65c99c692ac75d493f4015c30a0b054122eca411bdf5975d1716e9e6a06374",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N01_MQTT_OCSP_SCOPE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N02_GHSA-q57r-qh7g-9wgm",
+        "patch": "patches/N02_cert_mapped_empty_pwd.diff",
+        "patch_sha256": "7ffabb027cd64782003d285825bc9d52c739c85856eb1367b038da9d42758506",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N02_CERT_MAPPED_EMPTY_PWD",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N03_GHSA-65q4-982r-rm5c",
+        "patch": "patches/N03_ocsp_serial_binding.diff",
+        "patch_sha256": "b0f0187d2a4d6d3949568b056560578e2d9bc21fa87d07eafe3578aaa80bc7ad",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N03_OCSP_SERIAL_REPLAY",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N04_GHSA-g9p6-654w-mr9v",
+        "patch": "patches/N04_ping_first_callout_bypass.diff",
+        "patch_sha256": "bf1111f582f832b85cdec49c5b95576dede00aa0557bb3cd3664910c91d85819",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N04_PING_FIRST_CALLOUT_BYPASS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N05_GHSA-vqv6-8g5v-c9c4",
+        "patch": "patches/N05_auth_users_raw_spoof.diff",
+        "patch_sha256": "c15769abd6f75ff9b719702dbe61e1d972f3ec3a115812d1593f436c4efdf491",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N05_AUTH_USERS_RAW_SPOOF",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N06_GHSA-2wxw-wgx7-4ffx",
+        "patch": "patches/N06_scoped_proxy_required.diff",
+        "patch_sha256": "c3ff0d1b29a30dda58ec17d59a7f974fc40a7b8adc19e61f3b73de31867b29fb",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N06_SCOPED_PROXY_REQUIRED",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N07_GHSA-724w-jvcm-4c58",
+        "patch": "patches/N07_callout_conn_type.diff",
+        "patch_sha256": "822b0dd69b07de30ced40b7f3b23420f5c5bf77a37354de9b856fcc5399872ea",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N07_CALLOUT_CONN_TYPE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N08_GHSA-p29q-ccgc-hcg7",
+        "patch": "patches/N08_callout_src_cidr.diff",
+        "patch_sha256": "34b22705c809174807a423fdbe55275aa28072c807d212fafa84cfd6092303c0",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N08_CALLOUT_SRC_CIDR",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N09_GHSA-7mrx-vpq7-fhmp",
+        "patch": "patches/N09_callout_subject_deny.diff",
+        "patch_sha256": "e74439fbff3305393247f79d72d93cdc70364c4aaecea88c7a631597b2668f2c",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N09_CALLOUT_SUBJECT_DENY",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N10_GHSA-p849-62j6-rhc5",
+        "patch": "patches/N10_leaf_perms_aliasing.diff",
+        "patch_sha256": "a59a7f742abede4e205901f77a2d66089acc256ed814597d26b16fbf30e91d45",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N10_LEAF_PERMS_ALIASING",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N11_GHSA-fwrx-9r9q-h7p4",
+        "patch": "patches/N11_leaf_js_ack_exempt.diff",
+        "patch_sha256": "9d8f2cdd7cec95ed2732f234e7825bcbf4268b4a233e28b9829ae226527e8692",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N11_LEAF_JS_ACK_EXEMPT",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "N12_GHSA-4fpp-8grw-j976",
+        "patch": "patches/N12_route_nonpooled_idx.diff",
+        "patch_sha256": "3b7771fd02d136664ffc0dc63fc833431292bec9db51273cca21b63004d566f1",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_N12_ROUTE_NONPOOLED_IDX",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      }
+    ]
+  }
+}

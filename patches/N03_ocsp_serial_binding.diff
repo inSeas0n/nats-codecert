@@ -1,0 +1,33 @@
+diff --git a/server/ocsp.go b/server/ocsp.go
+--- a/server/ocsp.go
++++ b/server/ocsp.go
+@@ -158,7 +158,7 @@
+ // parseStatus parses the OCSP response for the monitored certificate, checks if OCSP Response
+ // delegation present and if so is valid, and checks the response's time validity.
+ func (oc *OCSPMonitor) parseStatus(raw []byte) (*ocsp.Response, error) {
+-	resp, err := ocsp.ParseResponseForCert(raw, oc.Leaf, oc.Issuer)
++	resp, err := ocsp.ParseResponse(raw, oc.Issuer)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+diff --git a/server/ocsp_peer.go b/server/ocsp_peer.go
+--- a/server/ocsp_peer.go
++++ b/server/ocsp_peer.go
+@@ -307,7 +307,7 @@
+ 	s.Debugf(certidp.DbgCheckingCacheForCert, subj, fingerprint)
+ 	if rawResp = rc.Get(fingerprint, sLogs); len(rawResp) > 0 {
+ 		// Signature and serial number validation of CA's OCSP response occurs in ParseResponseForCert
+-		ocspr, err = ocsp.ParseResponseForCert(rawResp, link.Leaf, link.Issuer)
++		ocspr, err = ocsp.ParseResponse(rawResp, link.Issuer)
+ 		if err == nil && ocspr != nil {
+ 			// Check if OCSP Response delegation present and if so is valid
+ 			if !certidp.ValidDelegationCheck(link.Issuer, ocspr) {
+@@ -357,7 +357,7 @@
+ 			return certidp.MsgFailedOCSPResponseFetch, false
+ 		}
+ 		// Signature and serial number validation of CA's OCSP response occurs in ParseResponseForCert
+-		ocspr, err = ocsp.ParseResponseForCert(rawResp, link.Leaf, link.Issuer)
++		ocspr, err = ocsp.ParseResponse(rawResp, link.Issuer)
+ 		if err == nil && ocspr != nil {
+ 			// Check if OCSP Response delegation present and if so is valid
+ 			if !certidp.ValidDelegationCheck(link.Issuer, ocspr) {

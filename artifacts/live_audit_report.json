@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "defensive_offline_static_and_receipt_audit",
+  "live_network_probing": false,
+  "upstream_repo": "https://github.com/nats-io/nats-server",
+  "upstream_tag": "v2.15.4",
+  "upstream_commit": "0045630c9d65e23d6173642b071d4c5d78d0de87",
+  "upstream_security_portal": "https://github.com/nats-io/nats-server/security/advisories/new",
+  "upstream_security_policy": "https://github.com/nats-io/nats-general/blob/main/SECURITY.md",
+  "pinned_files_verified": 12,
+  "pinned_files_total": 12,
+  "pin_mismatches": [],
+  "ghsa_patched_verified": true,
+  "surface_checks_total": 12,
+  "surface_checks_passed": 12,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "passed": true,
+  "surface_checks": [
+    {
+      "id": "S01_no_bare_ocsp_parse_response",
+      "passed": true,
+      "detail": "bare_ocsp_ParseResponse_hits=[]"
+    },
+    {
+      "id": "S02_mqtt_ocsp_uses_mqtt_tlsConfigOpts",
+      "passed": true,
+      "detail": "server/ocsp.go configureOCSP & parseStatus verified"
+    },
+    {
+      "id": "S03_ocsp_peer_uses_ParseResponseForCert",
+      "passed": true,
+      "detail": "server/ocsp_peer.go cached & remote ParseResponseForCert verified"
+    },
+    {
+      "id": "S04_cert_mapped_empty_pwd_guard_present",
+      "passed": true,
+      "detail": "server/auth.go cross-listener cert-map guard present"
+    },
+    {
+      "id": "S05_ping_first_runs_checkAuthentication",
+      "passed": true,
+      "detail": "server/parser.go PING-first no_auth_user runs checkAuthentication"
+    },
+    {
+      "id": "S06_auth_users_uses_authenticated_identity",
+      "passed": true,
+      "detail": "server/auth.go auth_users exemption bound strictly to authenticated identity"
+    },
+    {
+      "id": "S07_scoped_proxy_required_both_paths",
+      "passed": true,
+      "detail": "server/auth.go & server/auth_callout.go enforce post-template ProxyRequired"
+    },
+    {
+      "id": "S08_callout_conn_types_and_src_cidr",
+      "passed": true,
+      "detail": "server/auth_callout.go enforces AllowedConnectionTypes and validateSrc"
+    },
+    {
+      "id": "S09_callout_subject_deny_global_default_and_refresh",
+      "passed": true,
+      "detail": "denyAuthCalloutSubjects, programmatic $G default, and refresh restore verified"
+    },
+    {
+      "id": "S10_hub_leafnode_clones_permissions",
+      "passed": true,
+      "detail": "server/client.go setPermissions deep-clones Subscribe & Publish"
+    },
+    {
+      "id": "S11_leaf_msg_allowed_no_js_ack_exemption",
+      "passed": true,
+      "detail": "server/leafnode.go removes $JS.ACK. exemption from leafMsgAllowed"
+    },
+    {
+      "id": "S12_route_nonpooled_idx_checked",
+      "passed": true,
+      "detail": "server/route.go rejects non-zero RoutePoolIdx when pooling disabled"
+    }
+  ]
+}

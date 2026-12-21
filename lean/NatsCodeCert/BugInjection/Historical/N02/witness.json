@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N02_GHSA-q57r-qh7g-9wgm",
+  "bug_id": "N02",
+  "advisory_id": "GHSA-q57r-qh7g-9wgm",
+  "severity": "CRITICAL",
+  "cvss": "9.1",
+  "cwe": "CWE-287",
+  "first_fixed_tag": "v2.15.0",
+  "upstream_fix_commit": "ccd898ea86accf40861f1dd651df8e7fb9c0e5f3",
+  "target_files": [
+    "server/auth.go"
+  ],
+  "patch": "patches/N02_cert_mapped_empty_pwd.diff",
+  "patch_sha256": "7ffabb027cd64782003d285825bc9d52c739c85856eb1367b038da9d42758506",
+  "witness_token": "WITNESS_N02_CERT_MAPPED_EMPTY_PWD",
+  "go_witness_test": "TestCodeCert_N02",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N02/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N02.n02_disproof_buggy_violates_spec",
+  "summary": "Empty-password TLS-certificate-mapped user authenticated on non-mapping listeners via empty password"
+}

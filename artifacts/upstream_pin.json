@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/nats-io/nats-server",
+  "upstream_git_url": "https://github.com/nats-io/nats-server.git",
+  "tag": "v2.15.4",
+  "commit_sha": "0045630c9d65e23d6173642b071d4c5d78d0de87",
+  "license": "Apache-2.0",
+  "language": "go",
+  "go_mod_toolchain_declared": "go1.27.5",
+  "go_mod_version_declared": "1.27.0",
+  "cgo_enabled": 0,
+  "digest_normalization": "LF (\\r\\n -> \\n)",
+  "pinned_files_count": 12,
+  "files": [
+    {
+      "path": "go.mod",
+      "sha256": "865d16b82182bd7c2afc011252ede4e1abb3ace04a4ad53a890d8f5644dcaf1f",
+      "lf_bytes": 475,
+      "lines": 19
+    },
+    {
+      "path": "server/accounts.go",
+      "sha256": "816e47262c15f1f6935619bfcf7c982da0b282fbf7fbd87b494d8e430d0a07d9",
+      "lf_bytes": 164284,
+      "lines": 5564
+    },
+    {
+      "path": "server/auth.go",
+      "sha256": "6ec52ad1b6c21c4518d401001e2a01ba20269c18f9778652ad2809e93d532584",
+      "lf_bytes": 62151,
+      "lines": 1980
+    },
+    {
+      "path": "server/auth_callout.go",
+      "sha256": "22ee03e00633e6bafbcd330fe22240d9e2aed8647b63bb65381a58a35cf7a080",
+      "lf_bytes": 23820,
+      "lines": 689
+    },
+    {
+      "path": "server/client.go",
+      "sha256": "0764f8627e5a27a552091d1c07a80f9d133c66cc5c73b260a61acdc2a7253ba2",
+      "lf_bytes": 221827,
+      "lines": 7433
+    },
+    {
+      "path": "server/jwt.go",
+      "sha256": "3365a5d20e66ea4066aa447df8d2c61891ebd7433f944f3f9204a7ea11cfd983",
+      "lf_bytes": 16107,
+      "lines": 517
+    },
+    {
+      "path": "server/leafnode.go",
+      "sha256": "51370fbf59ec361041ebe0f386c6f57cd5427a567367ad8389780b329142f6f9",
+      "lf_bytes": 131528,
+      "lines": 4044
+    },
+    {
+      "path": "server/ocsp.go",
+      "sha256": "a682899cb9be025b820a12983700b29126a6c6c31a2de5b81dc3cf5a6c1316ce",
+      "lf_bytes": 28701,
+      "lines": 1012
+    },
+    {
+      "path": "server/ocsp_peer.go",
+      "sha256": "53f6e0fa7ef337766a985df458bbd3fe04c79dea0a4bd5025b2863745cd0ef59",
+      "lf_bytes": 14823,
+      "lines": 405
+    },
+    {
+      "path": "server/opts.go",
+      "sha256": "875f850b55a30245305e30e357ce6777fc4eb0d455a726ab8e8684e9040ed6e1",
+      "lf_bytes": 220939,
+      "lines": 7003
+    },
+    {
+      "path": "server/parser.go",
+      "sha256": "87cdd6925facae7a00a92dfe7633fcdc4b1b33e454df63db38229c88c92f1409",
+      "lf_bytes": 28873,
+      "lines": 1370
+    },
+    {
+      "path": "server/route.go",
+      "sha256": "4a0ae3f35cd856d3e358f143e8320d22d8195ce5a042365555bd0f00bbb76273",
+      "lf_bytes": 102192,
+      "lines": 3390
+    }
+  ],
+  "file_sha256": {
+    "go.mod": "865d16b82182bd7c2afc011252ede4e1abb3ace04a4ad53a890d8f5644dcaf1f",
+    "server/accounts.go": "816e47262c15f1f6935619bfcf7c982da0b282fbf7fbd87b494d8e430d0a07d9",
+    "server/auth.go": "6ec52ad1b6c21c4518d401001e2a01ba20269c18f9778652ad2809e93d532584",
+    "server/auth_callout.go": "22ee03e00633e6bafbcd330fe22240d9e2aed8647b63bb65381a58a35cf7a080",
+    "server/client.go": "0764f8627e5a27a552091d1c07a80f9d133c66cc5c73b260a61acdc2a7253ba2",
+    "server/jwt.go": "3365a5d20e66ea4066aa447df8d2c61891ebd7433f944f3f9204a7ea11cfd983",
+    "server/leafnode.go": "51370fbf59ec361041ebe0f386c6f57cd5427a567367ad8389780b329142f6f9",
+    "server/ocsp.go": "a682899cb9be025b820a12983700b29126a6c6c31a2de5b81dc3cf5a6c1316ce",
+    "server/ocsp_peer.go": "53f6e0fa7ef337766a985df458bbd3fe04c79dea0a4bd5025b2863745cd0ef59",
+    "server/opts.go": "875f850b55a30245305e30e357ce6777fc4eb0d455a726ab8e8684e9040ed6e1",
+    "server/parser.go": "87cdd6925facae7a00a92dfe7633fcdc4b1b33e454df63db38229c88c92f1409",
+    "server/route.go": "4a0ae3f35cd856d3e358f143e8320d22d8195ce5a042365555bd0f00bbb76273"
+  }
+}

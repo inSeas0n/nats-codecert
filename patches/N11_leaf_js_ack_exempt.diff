@@ -1,0 +1,16 @@
+diff --git a/server/leafnode.go b/server/leafnode.go
+--- a/server/leafnode.go
++++ b/server/leafnode.go
+@@ -3614,8 +3614,10 @@
+ 	// Strip any gateway routing prefix for the permission check.
+ 	subjectToCheck, isGW := getGWRoutedSubjectOrSelf(wireSubject)
+ 
+-	// Service-import replies (_R_) are forwarded via LS+ without permission checks.
+-	if isServiceReply(subjectToCheck) {
++	// Service-import replies (_R_), JS ack subjects ($JS.ACK.)
++	// are internal routing subjects forwarded via LS+ without
++	// permission checks.
++	if isServiceReply(subjectToCheck) || isJSAckSubject(subjectToCheck) {
+ 		return true
+ 	}
+ 

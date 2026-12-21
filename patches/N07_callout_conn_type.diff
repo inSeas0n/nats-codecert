@@ -1,0 +1,36 @@
+diff --git a/server/auth_callout.go b/server/auth_callout.go
+--- a/server/auth_callout.go
++++ b/server/auth_callout.go
+@@ -343,9 +343,6 @@
+ 				return 0, nil, fmt.Errorf("authorized user on account %q using invalid connection type", account)
+ 			}
+ 		}
+-		if !c.connectionTypeAllowed(allowedConnTypes) {
+-			return 0, nil, fmt.Errorf("authorized user on account %q not allowed to use connection type", account)
+-		}
+ 		return expiration, allowedConnTypes, nil
+ 	}
+ 
+@@ -432,15 +429,14 @@
+ 			return
+ 		}
+ 
++		expiration, allowedConnTypes, err := getExpirationAndAllowedConnections(arc, racc.Name)
++		if err != nil {
++			c.authViolation()
++			respCh <- titleCase(err.Error())
++			return
++		}
++
+ 		targetAcc, err := assignAccountAndPermissions(arc, racc.Name)
+-		if err != nil {
+-			c.authViolation()
+-			respCh <- titleCase(err.Error())
+-			return
+-		}
+-
+-		// Checked after the scoped template, which may restrict connection types.
+-		expiration, allowedConnTypes, err := getExpirationAndAllowedConnections(arc, racc.Name)
+ 		if err != nil {
+ 			c.authViolation()
+ 			respCh <- titleCase(err.Error())

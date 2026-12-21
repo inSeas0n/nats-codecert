@@ -1,0 +1,12 @@
+diff --git a/server/ocsp.go b/server/ocsp.go
+--- a/server/ocsp.go
++++ b/server/ocsp.go
+@@ -616,7 +616,7 @@
+ 		configs = append(configs, o)
+ 	}
+ 	if config := sopts.MQTT.TLSConfig; config != nil {
+-		opts := sopts.MQTT.tlsConfigOpts
++		opts := sopts.tlsConfigOpts
+ 		o := &tlsConfigKind{
+ 			kind:      kindStringMap[CLIENT],
+ 			tlsConfig: config,

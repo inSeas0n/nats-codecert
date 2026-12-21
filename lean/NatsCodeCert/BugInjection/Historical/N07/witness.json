@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N07_GHSA-724w-jvcm-4c58",
+  "bug_id": "N07",
+  "advisory_id": "GHSA-724w-jvcm-4c58",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-863",
+  "first_fixed_tag": "v2.15.2",
+  "upstream_fix_commit": "32f1ab3de11a5a868c0d3e62cd9c5cecb66b7d94",
+  "target_files": [
+    "server/auth_callout.go"
+  ],
+  "patch": "patches/N07_callout_conn_type.diff",
+  "patch_sha256": "822b0dd69b07de30ced40b7f3b23420f5c5bf77a37354de9b856fcc5399872ea",
+  "witness_token": "WITNESS_N07_CALLOUT_CONN_TYPE",
+  "go_witness_test": "TestCodeCert_N07",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N07/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N07.n07_disproof_buggy_violates_spec",
+  "summary": "Auth callout response ignored AllowedConnectionTypes and ran before scoped template application"
+}

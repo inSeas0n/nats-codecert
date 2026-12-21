@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N09_GHSA-7mrx-vpq7-fhmp",
+  "bug_id": "N09",
+  "advisory_id": "GHSA-7mrx-vpq7-fhmp",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-285",
+  "first_fixed_tag": "v2.15.3",
+  "upstream_fix_commit": "e1b5b7e92b74d5c88e68ef6df8053be5ed7294c8",
+  "target_files": [
+    "server/auth.go",
+    "server/auth_callout.go",
+    "server/opts.go",
+    "server/client.go"
+  ],
+  "patch": "patches/N09_callout_subject_deny.diff",
+  "patch_sha256": "e74439fbff3305393247f79d72d93cdc70364c4aaecea88c7a631597b2668f2c",
+  "witness_token": "WITNESS_N09_CALLOUT_SUBJECT_DENY",
+  "go_witness_test": "TestCodeCert_N09",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N09/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N09.n09_disproof_buggy_violates_spec",
+  "summary": "Callout users lacked $SYS.REQ.USER.AUTH sub / $SYS._INBOX.> denies, programmatic $G default, and refresh persistence"
+}

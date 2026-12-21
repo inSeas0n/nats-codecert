@@ -1,0 +1,14 @@
+diff --git a/server/client.go b/server/client.go
+--- a/server/client.go
++++ b/server/client.go
+@@ -1256,8 +1256,8 @@
+ 	// way routes interpret them since this is how the soliciting server
+ 	// will receive these back in an update INFO.
+ 	if c.isHubLeafNode() {
+-		c.opts.Import = perms.Subscribe.clone()
+-		c.opts.Export = perms.Publish.clone()
++		c.opts.Import = perms.Subscribe
++		c.opts.Export = perms.Publish
+ 	}
+ }
+ 

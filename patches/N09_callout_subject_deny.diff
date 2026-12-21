@@ -1,0 +1,54 @@
+diff --git a/server/auth.go b/server/auth.go
+--- a/server/auth.go
++++ b/server/auth.go
+@@ -795,7 +795,7 @@
+ 				inAuthAccount = c.acc.hasExternalAuth()
+ 			}
+ 			if inAuthAccount {
+-				c.denyAuthCalloutSubjects(skip)
++				c.mergeDenyPermissions(pub, []string{AuthCalloutSubject})
+ 			}
+ 			c.mu.Unlock()
+ 		} else {
+diff --git a/server/auth_callout.go b/server/auth_callout.go
+--- a/server/auth_callout.go
++++ b/server/auth_callout.go
+@@ -633,8 +633,8 @@
+ 		c.mergeDenyPermissions(pub, []string{AuthCalloutSubject})
+ 		return
+ 	}
+-	// Callout users must not see or answer other users' requests and replies.
+-	c.mergeDenyPermissions(both, []string{AuthCalloutSubject, authCalloutReplySubjects})
++	// Reverted N09a: only deny publish on AuthCalloutSubject.
++	c.mergeDenyPermissions(pub, []string{AuthCalloutSubject})
+ }
+ 
+ // Fill in client information for the request.
+diff --git a/server/opts.go b/server/opts.go
+--- a/server/opts.go
++++ b/server/opts.go
+@@ -6378,10 +6378,6 @@
+ 	if opts.LameDuckGracePeriod == 0 {
+ 		opts.LameDuckGracePeriod = DEFAULT_LAME_DUCK_GRACE_PERIOD
+ 	}
+-	// Same default as the config parser, so the auth callout account is always known.
+-	if opts.AuthCallout != nil && opts.AuthCallout.Account == _EMPTY_ {
+-		opts.AuthCallout.Account = globalAccountName
+-	}
+ 	if opts.Gateway.Port != 0 {
+ 		if opts.Gateway.Host == _EMPTY_ {
+ 			opts.Gateway.Host = DEFAULT_HOST
+diff --git a/server/client.go b/server/client.go
+--- a/server/client.go
++++ b/server/client.go
+@@ -1123,10 +1123,6 @@
+ 			c.replies = nil
+ 		}
+ 	}
+-	// Restore the auth callout subject denies that were added during authentication.
+-	if c.acc.hasExternalAuth() {
+-		c.denyAuthCalloutSubjects(!c.flags.isSet(authCallout) && c.acc.isExternalAuthUser(c.user.Nkey))
+-	}
+ 	for _, sub := range c.subs {
+ 		if len(sub.queue) > 0 {
+ 			c.canSubscribe(string(sub.subject), string(sub.queue))

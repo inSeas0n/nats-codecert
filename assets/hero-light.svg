@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="NatsCodeCert: Formal Verification of nats-io/nats-server v2.15.4 (Light)">
+  <defs>
+    <linearGradient id="nc-rainbow-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#34A853"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+    <linearGradient id="nc-bg-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F7FC"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#nc-bg-l)" stroke="#DCE3F0" stroke-width="1.5"/>
+  <rect x="24" y="14" width="852" height="5" rx="2.5" fill="url(#nc-rainbow-l)"/>
+
+  <text x="36" y="64" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" fill="#131926">NatsCodeCert</text>
+  <rect x="302" y="37" width="184" height="30" rx="15" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="394" y="57" text-anchor="middle" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1A56DB">nats-server v2.15.4</text>
+  <rect x="498" y="37" width="168" height="30" rx="15" fill="#E6F4EA" stroke="#A8DAB5" stroke-width="1"/>
+  <text x="582" y="57" text-anchor="middle" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#137333">5/5 Palomar Kernels</text>
+  <rect x="678" y="37" width="186" height="30" rx="15" fill="#F3E8FD" stroke="#D7AEFB" stroke-width="1"/>
+  <text x="771" y="57" text-anchor="middle" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#7627BB">Pure-Init Lean 4.37</text>
+
+  <text x="36" y="98" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="16" fill="#475467">Pure-Go Distributed Messaging, OCSP/TLS, Auth Callout, Leafnode &amp; Route Pool Formal Verification</text>
+
+  <rect x="36" y="122" width="402" height="118" rx="14" fill="#FFFFFF" stroke="#DCE3F0" stroke-width="1.2"/>
+  <text x="56" y="152" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A56DB">2026 Advisories &amp; TempDir CVE-Reintro</text>
+  <text x="56" y="190" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#131926">12 / 12 PASS_BUG_CAUGHT</text>
+  <text x="56" y="220" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#475467">3 CRITICAL + 9 HIGH · live_repo_unchanged: true</text>
+
+  <rect x="462" y="122" width="402" height="118" rx="14" fill="#FFFFFF" stroke="#DCE3F0" stroke-width="1.2"/>
+  <text x="482" y="152" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#137333">Dual-Layer Live Go Parity (CGO_ENABLED=0)</text>
+  <text x="482" y="190" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#131926">144 / 144 Vectors (r = 1.0)</text>
+  <text x="482" y="220" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#475467">72 accept + 72 reject · 0 mismatches · 19/19 black-box</text>
+
+  <rect x="36" y="256" width="402" height="118" rx="14" fill="#FFFFFF" stroke="#DCE3F0" stroke-width="1.2"/>
+  <text x="56" y="286" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#7627BB">Constructive Proof Tower &amp; Negative Controls</text>
+  <text x="56" y="324" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#131926">87 Theorems · 0 Choice</text>
+  <text x="56" y="354" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#475467">64 zero-axiom + 23 propext-only · 12/12 neg controls fail</text>
+
+  <rect x="462" y="256" width="402" height="118" rx="14" fill="#FFFFFF" stroke="#DCE3F0" stroke-width="1.2"/>
+  <text x="482" y="286" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#C5221F">Anti-Goodhart Dual TCB (Vendor Excluded)</text>
+  <text x="482" y="324" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#131926">0.9411% Tier-1 Spec</text>
+  <text x="482" y="354" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#475467">54 / 5,738 project LOC · 0 Go unsafe · 0 unpatched bugs</text>
+
+  <text x="36" y="396" font-family="Google Sans, Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085">Jordan D. Endres · Independent Researcher · MIT License · ORCID 0009-0007-1081-324X</text>
+</svg>

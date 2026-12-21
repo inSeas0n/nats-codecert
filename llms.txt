@@ -1,0 +1,26 @@
+# NatsCodeCert
+
+> Pure-Init Lean 4.37.0 real-code formal verification of `nats-io/nats-server v2.15.4` (`0045630c9d65`) across 12 verified 2026 security advisories (3 CRITICAL, 9 HIGH) with Dual-Layer Pure-Go parity (`CGO_ENABLED=0`) and 5/5 Palomar kernel replay.
+
+## Key Metrics (Frozen)
+- Upstream Pin: `nats-io/nats-server@v2.15.4` (`0045630c9d65e23d6173642b071d4c5d78d0de87`, Apache-2.0)
+- Lean Proof Tower: `lean/` (`leanprover/lean4:v4.37.0`, Pure-`Init`, 52 positive / 12 failing `lean/neg/` files)
+- Verified Theorems: `87` project-owned (`64` zero-axiom `[]`, `23` `[propext]`-only; `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`)
+- Palomar Multi-Kernel: `5/5` kernels (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) over `25` headline theorems in `Challenge.lean`
+- Dual-Layer Go Parity: Layer 1A external `harness/parity_test.go` (`19/19`, `r = 1.0`) + Layer 1B disposable TempDir white-box (`144/144` Lean golden vectors: `72` accept + `72` reject, `0` mismatches, `r = 1.0`)
+- CVE Reintroduction: `12/12` `PASS_BUG_CAUGHT` (`N01`–`N12`, `live_repo_unchanged: true`, `r = 1.0`)
+- Anti-Goodhart Dual TCB: `0.9411%` project-owned Tier-1 (`54 / 5,738` LOC across 4 strata excluding `1,638`-LOC verbatim `ConstellationCoreSingle.lean`; `7,376` full-repo LOC)
+- Offline Audit: `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`0` unpatched defects, `auto_embargo_latched: false`)
+
+## Entry Points
+- `README.md`: Architecture, 12-advisory registry, and reproduction guide
+- `docs/TRUSTED_BASE.md`: Dual-TCB audit tables, `rc` reconciliation, and modeling assumptions
+- `docs/REPORT.md`: Full technical verification report with audited citations
+- `lean/NatsCodeCert/Spec/SecuritySpec.lean`: Tier-1 human-audited security specification (54 LOC)
+- `lean/Challenge.lean` & `formalization.yaml`: Palomar 5-kernel challenge & v0.4 manifest
+- `artifacts/golden_vectors.json`: 144 Lean-emitted accept/reject golden vectors
+- `artifacts/hf_bug_injection_export.json`: 12 canonical Go historical-CVE rows (MIT)
+- `artifacts/codecert_bench_seeds.json`: 4 strictly isolated Go Harbor 1.3 seeds (0 overlap)
+
+## Attribution & Non-Affiliation
+Author: Jordan D. Endres (Independent Researcher, Madison, WI; ORCID `0009-0007-1081-324X`; `https://jordanendres.com`; MIT; AI-assisted with Gemini 4 Neon xHigh). Independent research; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

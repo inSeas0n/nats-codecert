@@ -1,0 +1,187 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "N01_GHSA-8xmc-886f-g496",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.632,
+      "matched_tokens": [
+        "WITNESS_N01_MQTT_OCSP_SCOPE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N01_MQTT_OCSP_SCOPE']"
+    },
+    {
+      "case_id": "N02_GHSA-q57r-qh7g-9wgm",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.328,
+      "matched_tokens": [
+        "WITNESS_N02_CERT_MAPPED_EMPTY_PWD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N02_CERT_MAPPED_EMPTY_PWD']"
+    },
+    {
+      "case_id": "N03_GHSA-65q4-982r-rm5c",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.598,
+      "matched_tokens": [
+        "WITNESS_N03_OCSP_SERIAL_REPLAY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N03_OCSP_SERIAL_REPLAY']"
+    },
+    {
+      "case_id": "N04_GHSA-g9p6-654w-mr9v",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.016,
+      "matched_tokens": [
+        "WITNESS_N04_PING_FIRST_CALLOUT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N04_PING_FIRST_CALLOUT_BYPASS']"
+    },
+    {
+      "case_id": "N05_GHSA-vqv6-8g5v-c9c4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.884,
+      "matched_tokens": [
+        "WITNESS_N05_AUTH_USERS_RAW_SPOOF"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N05_AUTH_USERS_RAW_SPOOF']"
+    },
+    {
+      "case_id": "N06_GHSA-2wxw-wgx7-4ffx",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.035,
+      "matched_tokens": [
+        "WITNESS_N06_SCOPED_PROXY_REQUIRED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N06_SCOPED_PROXY_REQUIRED']"
+    },
+    {
+      "case_id": "N07_GHSA-724w-jvcm-4c58",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.711,
+      "matched_tokens": [
+        "WITNESS_N07_CALLOUT_CONN_TYPE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N07_CALLOUT_CONN_TYPE']"
+    },
+    {
+      "case_id": "N08_GHSA-p29q-ccgc-hcg7",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.16,
+      "matched_tokens": [
+        "WITNESS_N08_CALLOUT_SRC_CIDR"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N08_CALLOUT_SRC_CIDR']"
+    },
+    {
+      "case_id": "N09_GHSA-7mrx-vpq7-fhmp",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 17.975,
+      "matched_tokens": [
+        "WITNESS_N09_CALLOUT_SUBJECT_DENY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N09_CALLOUT_SUBJECT_DENY']"
+    },
+    {
+      "case_id": "N10_GHSA-p849-62j6-rhc5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.835,
+      "matched_tokens": [
+        "WITNESS_N10_LEAF_PERMS_ALIASING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N10_LEAF_PERMS_ALIASING']"
+    },
+    {
+      "case_id": "N11_GHSA-fwrx-9r9q-h7p4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 17.761,
+      "matched_tokens": [
+        "WITNESS_N11_LEAF_JS_ACK_EXEMPT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N11_LEAF_JS_ACK_EXEMPT']"
+    },
+    {
+      "case_id": "N12_GHSA-4fpp-8grw-j976",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.509,
+      "matched_tokens": [
+        "WITNESS_N12_ROUTE_NONPOOLED_IDX"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_N12_ROUTE_NONPOOLED_IDX']"
+    }
+  ],
+  "generated_utc": "2026-12-21T01:45:16Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

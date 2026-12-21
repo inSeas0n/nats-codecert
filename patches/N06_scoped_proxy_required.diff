@@ -1,0 +1,33 @@
+diff --git a/server/auth.go b/server/auth.go
+--- a/server/auth.go
++++ b/server/auth.go
+@@ -1113,10 +1113,6 @@
+ 				c.Debugf("User JWT generated invalid permissions")
+ 				return false
+ 			}
+-			// The scoped template may have introduced a proxy requirement.
+-			if proxyRequired = juc.ProxyRequired; proxyRequired && !trustedProxy {
+-				return setProxyAuthError(ErrAuthProxyRequired)
+-			}
+ 		}
+ 		if acc.IsExpired() {
+ 			c.Debugf("Account JWT has expired")
+diff --git a/server/auth_callout.go b/server/auth_callout.go
+--- a/server/auth_callout.go
++++ b/server/auth_callout.go
+@@ -442,15 +442,6 @@
+ 		// Checked after the scoped template, which may restrict connection types.
+ 		expiration, allowedConnTypes, err := getExpirationAndAllowedConnections(arc, racc.Name)
+ 		if err != nil {
+-			c.authViolation()
+-			respCh <- titleCase(err.Error())
+-			return
+-		}
+-
+-		// The scoped template may have introduced a proxy requirement.
+-		if arc.ProxyRequired && !trustedProxy {
+-			err = ErrAuthProxyRequired
+-			c.setAuthError(err)
+ 			c.authViolation()
+ 			respCh <- titleCase(err.Error())
+ 			return

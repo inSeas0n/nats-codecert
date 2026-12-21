@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "challenge_module": "Challenge",
+  "solution_module": "NatsCodeCert",
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "enable_nanoda": true,
+  "theorems": [
+    "NatsCodeCert.Proofs.OcspListenerProofs.n01_ocsp_mqtt_scope_sound",
+    "NatsCodeCert.Proofs.OcspListenerProofs.n02_cert_mapped_empty_pwd_rejected",
+    "NatsCodeCert.Proofs.OcspListenerProofs.n03_ocsp_serial_binding_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n04_ping_first_callout_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n05_auth_users_identity_bound_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n06_scoped_proxy_required_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n07_callout_conn_types_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n08_callout_src_cidr_sound",
+    "NatsCodeCert.Proofs.AuthCalloutProofs.n09_auth_callout_deny_reachable_sound",
+    "NatsCodeCert.Proofs.LeafnodeIsolationProofs.n10_hub_leaf_clone_isolation_sound",
+    "NatsCodeCert.Proofs.LeafnodeIsolationProofs.n11_leaf_js_ack_no_exemption_sound",
+    "NatsCodeCert.Proofs.RoutePoolProofs.n12_route_pool_safe_sound",
+    "NatsCodeCert.Proofs.MasterSoundness.nats_server_v2_15_4_master_soundness",
+    "NatsCodeCert.BugInjection.Historical.N01.n01_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N02.n02_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N03.n03_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N04.n04_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N05.n05_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N06.n06_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N07.n07_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N08.n08_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N09.n09_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N10.n10_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N11.n11_disproof_buggy_violates_spec",
+    "NatsCodeCert.BugInjection.Historical.N12.n12_disproof_buggy_violates_bounds"
+  ],
+  "file_sha256": {
+    "lean/lake-manifest.json": "cc5ff8edddc6a8abeec36a916bc86ecad4c5689ae4db46a90dc04658bf9cdadf",
+    "lean/lakefile.toml": "d4264652c6f59151e231a03633ee0b17f04e81bc61501b69a5976775c7328760",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+  },
+  "comparator_hash": "8917c75cc5545388fde0606646c677a1d77e5dc90a5d79989968217400f6f942",
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 25
+  }
+}

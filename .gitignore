@@ -1,0 +1,14 @@
+/third_party/
+lean/.lake/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.test
+*.exe
+*.out
+*.prof
+.DS_Store
+Thumbs.db

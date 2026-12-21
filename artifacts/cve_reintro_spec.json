@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/nats-io/nats-server",
+  "upstream_tag": "v2.15.4",
+  "upstream_commit": "0045630c9d65e23d6173642b071d4c5d78d0de87",
+  "copy_ignore": [
+    ".git",
+    "lean/.lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache"
+  ],
+  "cases": [
+    {
+      "case_id": "N01_GHSA-8xmc-886f-g496",
+      "bug_id": "N01",
+      "advisory_id": "GHSA-8xmc-886f-g496",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "cwe": "CWE-295",
+      "first_fixed_tag": "v2.15.2",
+      "upstream_fix_commit": "74a69e666fca59d97bdeb06d84a61183694458b4",
+      "pillar": "ocsp_tls",
+      "target_files": [
+        "server/ocsp.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N01_mqtt_ocsp_scope.diff",
+      "patch_sha256": "6b65c99c692ac75d493f4015c30a0b054122eca411bdf5975d1716e9e6a06374",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N01",
+        "WITNESS_N01_MQTT_OCSP_SCOPE"
+      ],
+      "expected_tokens": [
+        "WITNESS_N01_MQTT_OCSP_SCOPE"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N01/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N01.n01_disproof_buggy_violates_spec",
+      "summary": "MQTT OCSP peer setup projected top-level sopts.tlsConfigOpts instead of sopts.MQTT.tlsConfigOpts"
+    },
+    {
+      "case_id": "N02_GHSA-q57r-qh7g-9wgm",
+      "bug_id": "N02",
+      "advisory_id": "GHSA-q57r-qh7g-9wgm",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "cwe": "CWE-287",
+      "first_fixed_tag": "v2.15.0",
+      "upstream_fix_commit": "ccd898ea86accf40861f1dd651df8e7fb9c0e5f3",
+      "pillar": "ocsp_tls",
+      "target_files": [
+        "server/auth.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N02_cert_mapped_empty_pwd.diff",
+      "patch_sha256": "7ffabb027cd64782003d285825bc9d52c739c85856eb1367b038da9d42758506",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N02",
+        "WITNESS_N02_CERT_MAPPED_EMPTY_PWD"
+      ],
+      "expected_tokens": [
+        "WITNESS_N02_CERT_MAPPED_EMPTY_PWD"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N02/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N02.n02_disproof_buggy_violates_spec",
+      "summary": "Empty-password TLS-certificate-mapped user authenticated on non-mapping listeners via empty password"
+    },
+    {
+      "case_id": "N03_GHSA-65q4-982r-rm5c",
+      "bug_id": "N03",
+      "advisory_id": "GHSA-65q4-982r-rm5c",
+      "severity": "HIGH",
+      "cvss": "7.4",
+      "cwe": "CWE-295",
+      "first_fixed_tag": "v2.15.2",
+      "upstream_fix_commit": "a9ea2481f5be8fef6de8dfc8f3165f99912b45d3",
+      "pillar": "ocsp_tls",
+      "target_files": [
+        "server/ocsp.go",
+        "server/ocsp_peer.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N03_ocsp_serial_binding.diff",
+      "patch_sha256": "b0f0187d2a4d6d3949568b056560578e2d9bc21fa87d07eafe3578aaa80bc7ad",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N03",
+        "WITNESS_N03_OCSP_SERIAL_REPLAY"
+      ],
+      "expected_tokens": [
+        "WITNESS_N03_OCSP_SERIAL_REPLAY"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N03/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N03.n03_disproof_buggy_violates_spec",
+      "summary": "ocsp.ParseResponse accepted a valid CA OCSP Good response for a different certificate serial number"
+    },
+    {
+      "case_id": "N04_GHSA-g9p6-654w-mr9v",
+      "bug_id": "N04",
+      "advisory_id": "GHSA-g9p6-654w-mr9v",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "cwe": "CWE-288",
+      "first_fixed_tag": "v2.15.0",
+      "upstream_fix_commit": "544a1ec0d7d5421fec2ddc3194a382e08e3f5628",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/parser.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N04_ping_first_callout_bypass.diff",
+      "patch_sha256": "bf1111f582f832b85cdec49c5b95576dede00aa0557bb3cd3664910c91d85819",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N04",
+        "WITNESS_N04_PING_FIRST_CALLOUT_BYPASS"
+      ],
+      "expected_tokens": [
+        "WITNESS_N04_PING_FIRST_CALLOUT_BYPASS"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N04/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N04.n04_disproof_buggy_violates_spec",
+      "summary": "Pre-CONNECT PING-first no_auth_user path directly registered user bypassing auth callout pipeline"
+    },
+    {
+      "case_id": "N05_GHSA-vqv6-8g5v-c9c4",
+      "bug_id": "N05",
+      "advisory_id": "GHSA-vqv6-8g5v-c9c4",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-284",
+      "first_fixed_tag": "v2.15.1",
+      "upstream_fix_commit": "cdc14e2f6f3f190d7fc2ca354426948d1cdcf413",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/accounts.go",
+        "server/auth.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N05_auth_users_raw_spoof.diff",
+      "patch_sha256": "c15769abd6f75ff9b719702dbe61e1d972f3ec3a115812d1593f436c4efdf491",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N05",
+        "WITNESS_N05_AUTH_USERS_RAW_SPOOF"
+      ],
+      "expected_tokens": [
+        "WITNESS_N05_AUTH_USERS_RAW_SPOOF"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N05/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N05.n05_disproof_buggy_violates_spec",
+      "summary": "Auth-callout auth_users exemption matched untrusted c.getRawAuthUser() instead of authenticated identity"
+    },
+    {
+      "case_id": "N06_GHSA-2wxw-wgx7-4ffx",
+      "bug_id": "N06",
+      "advisory_id": "GHSA-2wxw-wgx7-4ffx",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-284",
+      "first_fixed_tag": "v2.15.1",
+      "upstream_fix_commit": "32765d2b74d53482cc1ce45be4ce6b7d8d074aec",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/auth.go",
+        "server/auth_callout.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N06_scoped_proxy_required.diff",
+      "patch_sha256": "c3ff0d1b29a30dda58ec17d59a7f974fc40a7b8adc19e61f3b73de31867b29fb",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N06",
+        "WITNESS_N06_SCOPED_PROXY_REQUIRED"
+      ],
+      "expected_tokens": [
+        "WITNESS_N06_SCOPED_PROXY_REQUIRED"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N06/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N06.n06_disproof_buggy_violates_spec",
+      "summary": "Scoped signing key template ProxyRequired=true was not enforced post-merge in JWT and callout paths"
+    },
+    {
+      "case_id": "N07_GHSA-724w-jvcm-4c58",
+      "bug_id": "N07",
+      "advisory_id": "GHSA-724w-jvcm-4c58",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v2.15.2",
+      "upstream_fix_commit": "32f1ab3de11a5a868c0d3e62cd9c5cecb66b7d94",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/auth_callout.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N07_callout_conn_type.diff",
+      "patch_sha256": "822b0dd69b07de30ced40b7f3b23420f5c5bf77a37354de9b856fcc5399872ea",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N07",
+        "WITNESS_N07_CALLOUT_CONN_TYPE"
+      ],
+      "expected_tokens": [
+        "WITNESS_N07_CALLOUT_CONN_TYPE"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N07/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N07.n07_disproof_buggy_violates_spec",
+      "summary": "Auth callout response ignored AllowedConnectionTypes and ran before scoped template application"
+    },
+    {
+      "case_id": "N08_GHSA-p29q-ccgc-hcg7",
+      "bug_id": "N08",
+      "advisory_id": "GHSA-p29q-ccgc-hcg7",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-284",
+      "first_fixed_tag": "v2.15.3",
+      "upstream_fix_commit": "086353029126a97e48ca600cc3c5d2690624ad29",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/auth_callout.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N08_callout_src_cidr.diff",
+      "patch_sha256": "34b22705c809174807a423fdbe55275aa28072c807d212fafa84cfd6092303c0",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N08",
+        "WITNESS_N08_CALLOUT_SRC_CIDR"
+      ],
+      "expected_tokens": [
+        "WITNESS_N08_CALLOUT_SRC_CIDR"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N08/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N08.n08_disproof_buggy_violates_spec",
+      "summary": "Auth callout omitted validateSrc(arc, c.host) check for user JWT Src CIDR network allowlists"
+    },
+    {
+      "case_id": "N09_GHSA-7mrx-vpq7-fhmp",
+      "bug_id": "N09",
+      "advisory_id": "GHSA-7mrx-vpq7-fhmp",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-285",
+      "first_fixed_tag": "v2.15.3",
+      "upstream_fix_commit": "e1b5b7e92b74d5c88e68ef6df8053be5ed7294c8",
+      "pillar": "auth_callout",
+      "target_files": [
+        "server/auth.go",
+        "server/auth_callout.go",
+        "server/opts.go",
+        "server/client.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N09_callout_subject_deny.diff",
+      "patch_sha256": "e74439fbff3305393247f79d72d93cdc70364c4aaecea88c7a631597b2668f2c",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N09",
+        "WITNESS_N09_CALLOUT_SUBJECT_DENY"
+      ],
+      "expected_tokens": [
+        "WITNESS_N09_CALLOUT_SUBJECT_DENY"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N09/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N09.n09_disproof_buggy_violates_spec",
+      "summary": "Callout users lacked $SYS.REQ.USER.AUTH sub / $SYS._INBOX.> denies, programmatic $G default, and refresh persistence"
+    },
+    {
+      "case_id": "N10_GHSA-p849-62j6-rhc5",
+      "bug_id": "N10",
+      "advisory_id": "GHSA-p849-62j6-rhc5",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v2.15.3",
+      "upstream_fix_commit": "e9f28a518e25324706ec6fdc5fddce16ce3f2dd0",
+      "pillar": "leafnode_isolation",
+      "target_files": [
+        "server/client.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N10_leaf_perms_aliasing.diff",
+      "patch_sha256": "a59a7f742abede4e205901f77a2d66089acc256ed814597d26b16fbf30e91d45",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N10",
+        "WITNESS_N10_LEAF_PERMS_ALIASING"
+      ],
+      "expected_tokens": [
+        "WITNESS_N10_LEAF_PERMS_ALIASING"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N10/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N10.n10_disproof_buggy_violates_spec",
+      "summary": "Hub leafnode setPermissions aliased shared perms.Subscribe/Publish pointers without deep cloning"
+    },
+    {
+      "case_id": "N11_GHSA-fwrx-9r9q-h7p4",
+      "bug_id": "N11",
+      "advisory_id": "GHSA-fwrx-9r9q-h7p4",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-285",
+      "first_fixed_tag": "v2.15.3",
+      "upstream_fix_commit": "6c270ba0b987d6129e922a5ad2b60deab09ee545",
+      "pillar": "leafnode_isolation",
+      "target_files": [
+        "server/leafnode.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N11_leaf_js_ack_exempt.diff",
+      "patch_sha256": "9d8f2cdd7cec95ed2732f234e7825bcbf4268b4a233e28b9829ae226527e8692",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N11",
+        "WITNESS_N11_LEAF_JS_ACK_EXEMPT"
+      ],
+      "expected_tokens": [
+        "WITNESS_N11_LEAF_JS_ACK_EXEMPT"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N11/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N11.n11_disproof_buggy_violates_spec",
+      "summary": "Inbound leafnode leafMsgAllowed unconditionally exempted $JS.ACK.* subjects from publish permissions"
+    },
+    {
+      "case_id": "N12_GHSA-4fpp-8grw-j976",
+      "bug_id": "N12",
+      "advisory_id": "GHSA-4fpp-8grw-j976",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-129",
+      "first_fixed_tag": "v2.15.3",
+      "upstream_fix_commit": "58d39a548c6e5156ce5331f65ea54befbdd89abd",
+      "pillar": "cluster_route",
+      "target_files": [
+        "server/route.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/N12_route_nonpooled_idx.diff",
+      "patch_sha256": "3b7771fd02d136664ffc0dc63fc833431292bec9db51273cca21b63004d566f1",
+      "patch_cwd": "third_party/nats-server",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "TestCodeCert_N12",
+        "WITNESS_N12_ROUTE_NONPOOLED_IDX"
+      ],
+      "expected_tokens": [
+        "WITNESS_N12_ROUTE_NONPOOLED_IDX"
+      ],
+      "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N12/Disproof.lean",
+      "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N12.n12_disproof_buggy_violates_bounds",
+      "summary": "Non-pooled cluster addRoute omitted info.RoutePoolIdx != 0 validation causing out-of-range slice index panic"
+    }
+  ]
+}

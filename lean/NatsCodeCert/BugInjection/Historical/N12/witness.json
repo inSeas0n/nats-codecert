@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N12_GHSA-4fpp-8grw-j976",
+  "bug_id": "N12",
+  "advisory_id": "GHSA-4fpp-8grw-j976",
+  "severity": "HIGH",
+  "cvss": "7.5",
+  "cwe": "CWE-129",
+  "first_fixed_tag": "v2.15.3",
+  "upstream_fix_commit": "58d39a548c6e5156ce5331f65ea54befbdd89abd",
+  "target_files": [
+    "server/route.go"
+  ],
+  "patch": "patches/N12_route_nonpooled_idx.diff",
+  "patch_sha256": "3b7771fd02d136664ffc0dc63fc833431292bec9db51273cca21b63004d566f1",
+  "witness_token": "WITNESS_N12_ROUTE_NONPOOLED_IDX",
+  "go_witness_test": "TestCodeCert_N12",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N12/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N12.n12_disproof_buggy_violates_bounds",
+  "summary": "Non-pooled cluster addRoute omitted info.RoutePoolIdx != 0 validation causing out-of-range slice index panic"
+}

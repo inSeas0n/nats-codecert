@@ -1,0 +1,35 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "NatsCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of nats-io/nats-server v2.15.4",
+  "identifier": "nats-codecert",
+  "version": "1.0.0",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/nats-codecert",
+  "url": "https://jordanendres.com",
+  "description": "Pure-Init Lean 4.37.0 real-code formal verification of nats-io/nats-server v2.15.4 across 12 verified 2026 security advisories (N01-N12), with 87 axiom-locked theorems (<= {propext}), 5/5 Palomar kernels, 144/144 live Pure-Go golden-vector parity (CGO_ENABLED=0), 12/12 isolated TempDir CVE-reintroduction proofs, and 0.9411% project-owned Tier-1 TCB.",
+  "programmingLanguage": [
+    "Lean 4",
+    "Go",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "@id": "https://orcid.org/0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "nats-server",
+    "go",
+    "security",
+    "palomar"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "NatsCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of nats-io/nats-server v2.15.4",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Pure-Init Lean 4.37.0 real-code formal verification campaign certifying 12 verified 2026 security advisories (N01-N12: 3 CRITICAL, 9 HIGH) in nats-io/nats-server v2.15.4 (commit 0045630c9d65e23d6173642b071d4c5d78d0de87). Ships 87 axiom-locked project-owned theorems (64 zero-axiom, 23 propext-only, zero Classical.choice, zero Quot.sound, zero sorryAx), 5/5 Palomar independent kernel verification across 25 headline theorems, 12 kernel-failing negative controls, zero-inline Dual-Layer Pure-Go execution (CGO_ENABLED=0) achieving 144/144 live golden-vector parity (Pearson r = 1.000000), 12/12 isolated TempDir CVE-reintroduction catches (live_repo_unchanged = true), and Anti-Goodhart Dual TCB of 0.9411% project-owned Tier-1 (54 / 5,738 LOC excluding 1,638-LOC verbatim vendored ConstellationCoreSingle.lean; 7,376 full-repo LOC). Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "nats-server",
+    "distributed-messaging",
+    "go",
+    "security",
+    "palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/nats-codecert",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448873",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

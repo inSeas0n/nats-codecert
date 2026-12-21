@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N05_GHSA-vqv6-8g5v-c9c4",
+  "bug_id": "N05",
+  "advisory_id": "GHSA-vqv6-8g5v-c9c4",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-284",
+  "first_fixed_tag": "v2.15.1",
+  "upstream_fix_commit": "cdc14e2f6f3f190d7fc2ca354426948d1cdcf413",
+  "target_files": [
+    "server/accounts.go",
+    "server/auth.go"
+  ],
+  "patch": "patches/N05_auth_users_raw_spoof.diff",
+  "patch_sha256": "c15769abd6f75ff9b719702dbe61e1d972f3ec3a115812d1593f436c4efdf491",
+  "witness_token": "WITNESS_N05_AUTH_USERS_RAW_SPOOF",
+  "go_witness_test": "TestCodeCert_N05",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N05/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N05.n05_disproof_buggy_violates_spec",
+  "summary": "Auth-callout auth_users exemption matched untrusted c.getRawAuthUser() instead of authenticated identity"
+}

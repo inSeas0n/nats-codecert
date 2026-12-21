@@ -1,0 +1,27 @@
+diff --git a/server/auth.go b/server/auth.go
+--- a/server/auth.go
++++ b/server/auth.go
+@@ -763,20 +763,11 @@
+ 		// We have auth callout set here.
+ 		var skip bool
+ 		// Check if we are on the list of auth_users.
++		userID := c.getRawAuthUser()
+ 		if juc != nil {
+-			skip = acc.isExternalAuthUser(juc.Subject)
++			skip = acc.isExternalAuthUser(userID)
+ 		} else {
+-			var userID string
+-			switch {
+-			case nkey != nil:
+-				userID = nkey.Nkey
+-			case user != nil:
+-				userID = user.Username
+-			case token == _EMPTY_ && username != _EMPTY_ && c.opts.Username == username:
+-				// Single user, or websocket/MQTT auth override.
+-				userID = username
+-			}
+-			skip = userID != _EMPTY_ && slices.Contains(opts.AuthCallout.AuthUsers, userID)
++			skip = slices.Contains(opts.AuthCallout.AuthUsers, userID)
+ 		}
+ 
+ 		// If we are here we have an auth callout defined and we have failed auth so far

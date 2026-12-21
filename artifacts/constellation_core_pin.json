@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/inSeas0n/constellation-core",
+  "source_path": "dist/ConstellationCoreSingle.lean",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "upstream_commit_sha": "08a1612",
+  "zenodo_doi": "10.5281/zenodo.25448873",
+  "license": "MIT",
+  "sha256": "b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0",
+  "lf_sha256": "b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0",
+  "bytes": 103435,
+  "lines": 1984,
+  "verbatim_unmodified": true,
+  "excluded_from_tier1_denominator": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N03_GHSA-65q4-982r-rm5c",
+  "bug_id": "N03",
+  "advisory_id": "GHSA-65q4-982r-rm5c",
+  "severity": "HIGH",
+  "cvss": "7.4",
+  "cwe": "CWE-295",
+  "first_fixed_tag": "v2.15.2",
+  "upstream_fix_commit": "a9ea2481f5be8fef6de8dfc8f3165f99912b45d3",
+  "target_files": [
+    "server/ocsp.go",
+    "server/ocsp_peer.go"
+  ],
+  "patch": "patches/N03_ocsp_serial_binding.diff",
+  "patch_sha256": "b0f0187d2a4d6d3949568b056560578e2d9bc21fa87d07eafe3578aaa80bc7ad",
+  "witness_token": "WITNESS_N03_OCSP_SERIAL_REPLAY",
+  "go_witness_test": "TestCodeCert_N03",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N03/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N03.n03_disproof_buggy_violates_spec",
+  "summary": "ocsp.ParseResponse accepted a valid CA OCSP Good response for a different certificate serial number"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N08_GHSA-p29q-ccgc-hcg7",
+  "bug_id": "N08",
+  "advisory_id": "GHSA-p29q-ccgc-hcg7",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-284",
+  "first_fixed_tag": "v2.15.3",
+  "upstream_fix_commit": "086353029126a97e48ca600cc3c5d2690624ad29",
+  "target_files": [
+    "server/auth_callout.go"
+  ],
+  "patch": "patches/N08_callout_src_cidr.diff",
+  "patch_sha256": "34b22705c809174807a423fdbe55275aa28072c807d212fafa84cfd6092303c0",
+  "witness_token": "WITNESS_N08_CALLOUT_SRC_CIDR",
+  "go_witness_test": "TestCodeCert_N08",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N08/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N08.n08_disproof_buggy_violates_spec",
+  "summary": "Auth callout omitted validateSrc(arc, c.host) check for user JWT Src CIDR network allowlists"
+}

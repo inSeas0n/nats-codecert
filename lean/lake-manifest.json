@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "nats_codecert",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

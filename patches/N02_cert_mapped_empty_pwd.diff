@@ -1,0 +1,17 @@
+diff --git a/server/auth.go b/server/auth.go
+--- a/server/auth.go
++++ b/server/auth.go
+@@ -1304,13 +1304,6 @@
+ 		if proxyRequired = user.ProxyRequired; proxyRequired && !trustedProxy {
+ 			return setProxyAuthError(ErrAuthProxyRequired)
+ 		}
+-		// A user with no password is a certificate only identity when mapping is
+-		// enabled on another listener, so do not let comparePasswords match two
+-		// empty passwords. The no_auth_user needs no credentials either way.
+-		if !tlsMap && user.Password == _EMPTY_ && user.Username != noAuthUser && opts.canTLSMap(user) {
+-			c.Debugf("User %q requires a client certificate", user.Username)
+-			return false
+-		}
+ 		ok = comparePasswords(user.Password, c.opts.Password)
+ 		// If we are authorized, register the user which will properly setup any permissions
+ 		// for pub/sub authorizations.

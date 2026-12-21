@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N10_GHSA-p849-62j6-rhc5",
+  "bug_id": "N10",
+  "advisory_id": "GHSA-p849-62j6-rhc5",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-863",
+  "first_fixed_tag": "v2.15.3",
+  "upstream_fix_commit": "e9f28a518e25324706ec6fdc5fddce16ce3f2dd0",
+  "target_files": [
+    "server/client.go"
+  ],
+  "patch": "patches/N10_leaf_perms_aliasing.diff",
+  "patch_sha256": "a59a7f742abede4e205901f77a2d66089acc256ed814597d26b16fbf30e91d45",
+  "witness_token": "WITNESS_N10_LEAF_PERMS_ALIASING",
+  "go_witness_test": "TestCodeCert_N10",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N10/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N10.n10_disproof_buggy_violates_spec",
+  "summary": "Hub leafnode setPermissions aliased shared perms.Subscribe/Publish pointers without deep cloning"
+}

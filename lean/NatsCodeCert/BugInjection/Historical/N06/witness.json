@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N06_GHSA-2wxw-wgx7-4ffx",
+  "bug_id": "N06",
+  "advisory_id": "GHSA-2wxw-wgx7-4ffx",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-284",
+  "first_fixed_tag": "v2.15.1",
+  "upstream_fix_commit": "32765d2b74d53482cc1ce45be4ce6b7d8d074aec",
+  "target_files": [
+    "server/auth.go",
+    "server/auth_callout.go"
+  ],
+  "patch": "patches/N06_scoped_proxy_required.diff",
+  "patch_sha256": "c3ff0d1b29a30dda58ec17d59a7f974fc40a7b8adc19e61f3b73de31867b29fb",
+  "witness_token": "WITNESS_N06_SCOPED_PROXY_REQUIRED",
+  "go_witness_test": "TestCodeCert_N06",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N06/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N06.n06_disproof_buggy_violates_spec",
+  "summary": "Scoped signing key template ProxyRequired=true was not enforced post-merge in JWT and callout paths"
+}

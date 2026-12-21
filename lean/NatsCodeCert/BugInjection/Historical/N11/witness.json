@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "N11_GHSA-fwrx-9r9q-h7p4",
+  "bug_id": "N11",
+  "advisory_id": "GHSA-fwrx-9r9q-h7p4",
+  "severity": "HIGH",
+  "cvss": "8.1",
+  "cwe": "CWE-285",
+  "first_fixed_tag": "v2.15.3",
+  "upstream_fix_commit": "6c270ba0b987d6129e922a5ad2b60deab09ee545",
+  "target_files": [
+    "server/leafnode.go"
+  ],
+  "patch": "patches/N11_leaf_js_ack_exempt.diff",
+  "patch_sha256": "9d8f2cdd7cec95ed2732f234e7825bcbf4268b4a233e28b9829ae226527e8692",
+  "witness_token": "WITNESS_N11_LEAF_JS_ACK_EXEMPT",
+  "go_witness_test": "TestCodeCert_N11",
+  "lean_disproof_file": "lean/NatsCodeCert/BugInjection/Historical/N11/Disproof.lean",
+  "lean_disproof_theorem": "NatsCodeCert.BugInjection.Historical.N11.n11_disproof_buggy_violates_spec",
+  "summary": "Inbound leafnode leafMsgAllowed unconditionally exempted $JS.ACK.* subjects from publish permissions"
+}

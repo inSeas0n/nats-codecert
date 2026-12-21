@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "passed": true,
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "max_tier1_ratio": 0.05,
+  "anti_goodhart_vendor_excluded": true,
+  "vendor_sha256_verified": true,
+  "files_scanned_project_owned": 59,
+  "files_scanned_full_repo": 60,
+  "four_strata_project_owned": {
+    "stratum1_tier1_spec_loc": 54,
+    "stratum2_tier2_model_loc": 510,
+    "stratum3_disjoint_proof_loc": 1793,
+    "stratum4_safe_host_loc": 3381,
+    "verified_lean_project_loc": 2303,
+    "disjoint_proof_lean_loc": 1793,
+    "total_project_owned_loc": 5738,
+    "tier1_ratio": 0.009411,
+    "tier1_pct": 0.9411,
+    "strata_sum_matches_total": true
+  },
+  "five_strata_full_repo": {
+    "stratum1_tier1_spec_loc": 54,
+    "stratum2_tier2_model_loc": 510,
+    "stratum3_disjoint_proof_loc": 1793,
+    "stratum4_safe_host_loc": 3381,
+    "stratum5_vendored_canon_loc": 1638,
+    "total_full_repo_loc": 7376,
+    "tier1_full_repo_ratio": 0.007321,
+    "tier1_full_repo_pct": 0.7321
+  },
+  "lean_violations": [],
+  "go_violations": [],
+  "per_file": [
+    {
+      "path": "harness/parity_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 360,
+      "violations": []
+    },
+    {
+      "path": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 164,
+      "violations": []
+    },
+    {
+      "path": "lean/EmitGoldenVectors.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 412,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 36,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N01/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N01/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N01/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N02/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 14,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N02/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N02/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 23,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N03/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N03/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N03/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N04/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N04/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N04/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N05/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 15,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N05/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N05/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N06/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 15,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N06/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N06/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 14,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N07/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N07/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N07/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N08/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 15,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N08/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N08/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N09/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 24,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N09/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N09/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 24,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N10/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N10/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N10/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N11/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 14,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N11/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N11/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N12/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 16,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N12/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/BugInjection/Historical/N12/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Proofs/AuthCalloutProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 174,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Proofs/LeafnodeIsolationProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 77,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Proofs/MasterSoundness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 52,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Proofs/OcspListenerProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 122,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Proofs/RoutePoolProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 129,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Spec/AuthCallout.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 186,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Spec/LeafnodeIsolation.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 87,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Spec/OcspListener.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 166,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Spec/RoutePool.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 71,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "stratum1_tier1_spec",
+      "loc": 54,
+      "violations": []
+    },
+    {
+      "path": "lean/NatsCodeCert.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/Vendor/ConstellationCoreSingle.lean",
+      "language": "lean",
+      "stratum": "stratum5_vendored_canon",
+      "loc": 1638,
+      "violations": []
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 175,
+      "violations": []
+    },
+    {
+      "path": "patches/server_codecert_whitebox_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 1776,
+      "violations": []
+    },
+    {
+      "path": "scripts/audit_live_nats.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 171,
+      "violations": []
+    },
+    {
+      "path": "scripts/emit_exports.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 176,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_cve_reintro.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 211,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_go_witness.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 54,
+      "violations": []
+    },
+    {
+      "path": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 401,
+      "violations": []
+    },
+    {
+      "path": "tests/test_nats.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 232,
+      "violations": []
+    }
+  ]
+}

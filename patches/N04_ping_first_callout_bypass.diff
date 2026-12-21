@@ -1,0 +1,26 @@
+diff --git a/server/parser.go b/server/parser.go
+--- a/server/parser.go
++++ b/server/parser.go
+@@ -188,20 +188,12 @@
+ 							// the connection restrictions checked here, this delegates the
+ 							// decision to auth callouts or custom authenticators.
+ 							if exists && !user.ProxyRequired && c.connectionTypeAllowed(user.AllowedConnectionTypes) {
+-								// Mirror processConnect: clear the auth-timeout timer and
+-								// mark CONNECT received *before* authenticating. Auth may
+-								// install a JWT/callout expiration timer into the same c.atmr
+-								// slot, so clearing it afterwards would drop the expiration
+-								// and leave the client connected past expiry. Setting
+-								// connectReceived first also lets the expiration deadline be
+-								// recorded on c.expires.
++								c.RegisterUser(user)
+ 								c.mu.Lock()
+ 								c.clearAuthTimer()
+ 								c.flags.set(connectReceived)
+ 								c.mu.Unlock()
+-								if s.checkAuthentication(c) {
+-									authSet, ok = false, true
+-								}
++								authSet, ok = false, true
+ 							}
+ 						}
+ 					case LEAF:
