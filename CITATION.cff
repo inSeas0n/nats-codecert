@@ -4,6 +4,14 @@ type: software
 title: "NatsCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of nats-io/nats-server v2.15.4"
 version: "1.0.0"
 date-released: "2026-12-20"
+doi: "10.5281/zenodo.25470167"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25470167"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25470166"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: MIT
 repository-code: "https://github.com/inSeas0n/nats-codecert"
 url: "https://jordanendres.com"

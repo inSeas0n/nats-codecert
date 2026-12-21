@@ -7,6 +7,7 @@
   <img alt="NatsCodeCert: Pure-Init Lean 4.37.0 Formal Verification of nats-io/nats-server v2.15.4" src="assets/hero-light.svg" width="900" />
 </picture>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25470167.svg)](https://doi.org/10.5281/zenodo.25470167)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-7627BB.svg)](lean/lean-toolchain)
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-137333.svg)](formalization.yaml)
 [![Go Parity](https://img.shields.io/badge/Go%20Parity-144%2F144%20(r%3D1.0)-1A56DB.svg)](artifacts/go_parity_reintro_receipt.json)
